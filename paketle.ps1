@@ -13,7 +13,7 @@ if (Test-Path $cikti) { Remove-Item $cikti -Recurse -Force -Confirm:$false }
 $kaynak = New-Item -ItemType Directory -Force (Join-Path $cikti 'kaynak')
 $tasinabilir = New-Item -ItemType Directory -Force (Join-Path $cikti 'Old Grandmaster')
 
-Copy-Item -Recurse src, ui, assets, icons, capabilities -Destination $kaynak
+Copy-Item -Recurse src, ui, assets, icons, capabilities, docs -Destination $kaynak
 Remove-Item (Join-Path $kaynak 'assets\respawn_tr.png') -ErrorAction SilentlyContinue -Confirm:$false
 Copy-Item Cargo.toml, Cargo.lock, build.rs, build.ps1, paketle.ps1, tauri.conf.json, .gitignore, README.md, SORUMLULUK_REDDI.md, LICENSE, UCUNCU_TARAF_LISANSLARI.txt -Destination $kaynak
 

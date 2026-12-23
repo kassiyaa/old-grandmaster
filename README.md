@@ -6,6 +6,18 @@ Yayının tamamını diske indirmez; yalnızca bulduğu anları video olarak kay
 > Resmî olmayan bir hayran projesidir. Riot Games, Kick ya da herhangi bir yayıncıyla bağlantısı yoktur.
 > Kullanmadan önce [sorumluluk reddini](SORUMLULUK_REDDI.md) oku.
 
+## Ekran görüntüleri
+
+| Klip listesi | Tarama sürerken |
+| --- | --- |
+| ![Klip listesi](docs/klip-listesi.png) | ![Tarama](docs/tarama.png) |
+
+| Yardım penceresi | İlk açılış |
+| --- | --- |
+| ![Yardım](docs/yardim.png) | ![İlk açılış](docs/ilk-acilis.png) |
+
+<sub>Görüntülerdeki veriler örnektir; klip resimlerinin yerinde programın arması vardır.</sub>
+
 ## İndir ve kullan (taşınabilir sürüm)
 
 Kurulum yoktur.
