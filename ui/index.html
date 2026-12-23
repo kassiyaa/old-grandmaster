@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Old Grandmaster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 7a2 2 0 0 1 2-2h4.5l2 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div id="app">
+    <div class="haze"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+
+    <header data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <img src="logo.png" alt="" data-tauri-drag-region>
+        <span data-tauri-drag-region>old grandmaster</span>
+      </div>
+      <button id="help-open" class="round help-open" type="button" aria-label="Yardım">?</button>
+      <div class="win">
+        <button id="win-min" aria-label="Küçült"><svg viewBox="0 0 13 13"><path d="M1 7H12"/></svg></button>
+        <button id="win-max" aria-label="Büyüt"><svg viewBox="0 0 13 13"><path d="M1.5 1.5H11.5V11.5H1.5Z"/></svg></button>
+        <button id="win-close" aria-label="Kapat"><svg viewBox="0 0 13 13"><path d="M1.5 1.5 11.5 11.5M11.5 1.5 1.5 11.5"/></svg></button>
+      </div>
+    </header>
+
+    <form id="form" class="top">
+      <div class="link">
+        <svg width="620" height="58" viewBox="0 0 620 58" aria-hidden="true">
+          <path class="frame" d="M14 .5H606L619.5 14V44L606 57.5H14L.5 44V14Z"/>
+          <path class="comet" d="M14 .5H606L619.5 14V44L606 57.5H14L.5 44V14Z" pathLength="1000"/>
+        </svg>
+        <input id="link" type="text" placeholder="kick.com/.../videos/..." autocomplete="off" spellcheck="false" aria-label="Yayın tekrarı bağlantısı">
+      </div>
+      <button id="go" class="go" type="submit" aria-label="Tara">
+        <svg width="98" height="98" viewBox="-49 -49 98 98">
+          <circle class="glow" r="33"/>
+          <circle class="base" r="33"/>
+          <circle class="inner" r="28"/>
+          <circle id="prog" class="prog" r="33" transform="rotate(-90)"/>
+          <path class="play" d="M-8-13 14 0-8 13Z"/>
+          <rect class="stop" x="-9" y="-9" width="18" height="18" rx="2"/>
+          <g class="arc"><circle r="40"/></g>
+          <g class="ticks"><circle r="46"/></g>
+          <circle class="shock" r="33"/>
+          <g id="sparks" class="sparks"></g>
+        </svg>
+      </button>
+    </form>
+
+    <div class="controls">
+      <div class="time">
+        <span class="hair"></span>
+        <div class="num">
+          <button type="button" data-key="before" data-step="-1" aria-label="Azalt">−</button>
+          <label><input id="before" type="number" min="0" max="60" value="7" aria-label="Ölmeden önce saniye"><i>sn</i></label>
+          <button type="button" data-key="before" data-step="1" aria-label="Arttır">+</button>
+        </div>
+        <span class="skull"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9 9 0 0 0-9 9c0 3 1.5 5.2 3.5 6.6V20a1.5 1.5 0 0 0 1.5 1.5h1.2v-2.7h1.6v2.7h2.4v-2.7h1.6v2.7H16a1.5 1.5 0 0 0 1.5-1.5v-2.4C19.5 16.2 21 14 21 11a9 9 0 0 0-9-9ZM8.3 14.3a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Zm7.4 0a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z"/></svg></span>
+        <div class="num">
+          <button type="button" data-key="after" data-step="-1" aria-label="Azalt">−</button>
+          <label><input id="after" type="number" min="1" max="60" value="7" aria-label="Öldükten sonra saniye"><i>sn</i></label>
+          <button type="button" data-key="after" data-step="1" aria-label="Arttır">+</button>
+        </div>
+        <span class="hair r"></span>
+      </div>
+      <button id="folder" class="folder left" type="button">
+        <svg width="150" height="36" viewBox="0 0 150 36" aria-hidden="true"><path d="M9 .5H141L149.5 9V27L141 35.5H9L.5 27V9Z"/></svg>
+        <svg class="ic"><use href="#i-folder"/></svg><span>depolama klasörü</span>
+      </button>
+      <button id="folder-open" class="folder right" type="button">
+        <svg width="150" height="36" viewBox="0 0 150 36" aria-hidden="true"><path d="M9 .5H141L149.5 9V27L141 35.5H9L.5 27V9Z"/></svg>
+        <svg class="ic"><use href="#i-open"/></svg><span>klasörü aç</span>
+      </button>
+    </div>
+
+    <div id="meter" class="meter">
+      <div class="bar"><div id="fill"></div><div id="flare"></div><div id="head"></div></div>
+      <div class="numbers"><span id="time"></span><span id="percent"></span></div>
+    </div>
+
+    <main>
+      <div id="empty" class="empty"><img src="logo.png" alt=""></div>
+      <div id="grid" class="grid"></div>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <div id="first" class="overlay hidden">
+      <div class="crest">
+        <svg width="360" height="360" viewBox="-180 -180 360 360" aria-hidden="true">
+          <g class="arc"><circle r="150"/></g>
+          <g class="ticks"><circle r="170"/></g>
+        </svg>
+        <img src="logo.png" alt="">
+      </div>
+      <button id="first-pick" class="cta" type="button">
+        <svg width="290" height="54" viewBox="0 0 290 54" aria-hidden="true"><path d="M13 .7H277L289.3 13V41L277 53.3H13L.7 41V13Z"/></svg>
+        <span>klip klasörünü seç</span>
+      </button>
+      <button id="first-close" class="round" type="button" aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+    </div>
+
+    <div id="help" class="overlay hidden">
+      <div class="help" role="dialog" aria-label="Yardım">
+        <i class="c a"></i><i class="c b"></i>
+        <div class="screen-head">
+          <span>nasıl çalışır</span>
+          <button id="help-close" class="round" type="button" aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <div class="help-body">
+          <p>old grandmaster bir Kick yayın tekrarını tarar, League of Legends'ta ölünen her anı bulur ve her birini ayrı bir klip yapar. Yayının tamamı bilgisayarına inmez, yalnızca klipler kaydedilir.</p>
+          <h3>kullanım</h3>
+          <ol>
+            <li><b>depolama klasörü</b> ile kliplerin kaydedileceği yeri seç. Her yayın kendi alt klasörüne yazılır.</li>
+            <li>Kick'te yayın tekrarını aç, adresini (kick.com/…/videos/…) kutuya yapıştır.</li>
+            <li>Kurukafanın solundaki sayı ölümden önce, sağındaki ölümden sonra kaç saniye alınacağıdır. − ve + ile değiştir.</li>
+            <li>Yuvarlak düğmeye bas. Klipler bulundukça aşağıda belirir, tarama bitmeden izleyebilirsin.</li>
+            <li>Tarama sürerken aynı düğme durdurur.</li>
+            <li>İlk açılışta program gerekli iki aracı (yt-dlp ve FFmpeg) kendisi indirir; bitene kadar bekle.</li>
+          </ol>
+          <h3>klipler</h3>
+          <p>Karttaki sol üst sayı sıra numarası, sağ alttaki yayındaki saattir. Karta tıklayınca oynatıcı açılır: oklarla diğer kliplere geçersin, klasör simgesi dosyayı gösterir, Esc kapatır. <b>klasörü aç</b> videoların olduğu klasörü açar.</p>
+          <h3>süreyi sonradan değiştirmek</h3>
+          <p>Tarama sonuna kadar yapıldıysa ölüm anları saklanır. Süreyi değiştirip aynı bağlantıyı yeniden başlatırsan yayın tekrar taranmaz, yalnızca klipler kesilir ve aynı adlı eskilerin üstüne yazılır. Yarıda durdurulan tarama saklanmaz.</p>
+          <h3>ölümler nasıl bulunur</h3>
+          <p>Sağ üstteki skorda ölüm sayısının arttığı an aranır. Skor okunamazsa ölüm özeti panelinden anlaşılır.</p>
+          <h3>sınırlar</h3>
+          <ul>
+            <li>Belirli bir oyun arayüzü yerleşimine göre ayarlandı. Arayüz ölçeği farklıysa ya da yayındaki bir görsel skorun üstünü kapatıyorsa ölümler bulunamayabilir.</li>
+            <li>Maç biterken son saniyelerdeki bir ölüm kaçabilir.</li>
+            <li>Tarama süresi yayının uzunluğuna ve internet hızına bağlıdır.</li>
+            <li>NVIDIA ekran kartı varsa klipler onunla, yoksa işlemciyle kesilir.</li>
+          </ul>
+          <h3>sorumluluk</h3>
+          <p>Yayın görüntüleri yayıncıya aittir. Paylaşmadan önce izin almak ve Kick'in kurallarına uymak senin sorumluluğundadır. Program olduğu gibi sunulur, garanti verilmez. Riot Games tarafından onaylanmış ya da desteklenen bir ürün değildir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="player" class="overlay hidden">
+      <div class="screen">
+        <i class="c a"></i><i class="c b"></i>
+        <div class="screen-head">
+          <span id="player-title"></span>
+          <button class="round" data-close aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <video id="video" controls autoplay></video>
+        <div class="screen-foot">
+          <button id="prev" class="round" type="button" aria-label="Önceki"><svg><use href="#i-left"/></svg></button>
+          <button id="show" class="round" type="button" aria-label="Klasörde göster"><svg><use href="#i-folder"/></svg></button>
+          <button id="next" class="round" type="button" aria-label="Sonraki"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
